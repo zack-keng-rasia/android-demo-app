@@ -16,4 +16,20 @@
         <item>Javascript</item>
         <item>InstallReferrer</item>
     </string-array>
+
+    <string name="notification_channel_name">Default</string>
+    <string name="notification_channel_desc">Default channel for notifications</string>
+    <string name="notification_screen_message">Welcome!\nThis Screen can only be accessed from a notification.</string>
+    <string name="notification_input_title">Notification Title</string>
+    <string name="notification_field_content">Notification Content</string>
+    <string name="notification_button_basic">Basic</string>
+    <string name="notification_build_expanded">Expanded</string>
+    <string name="notification_button_intent">Intent</string>
+    <string name="notification_types_demo">Notification Types Demo</string>
+    <string name="notification_field_more_content">Notification More Content</string>
+    <string name="priority_default">Default</string>
+    <string name="priority_high">High</string>
+    <string name="priority_max">Max</string>
+    <string name="priority_low">Low</string>
+    <string name="priority_min">Min</string>
 </resources>

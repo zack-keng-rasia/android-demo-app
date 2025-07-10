@@ -19,6 +19,9 @@
         <action
             android:id="@+id/go_to_shortcutFragment"
             app:destination="@id/shortcutFragment" />
+        <action
+            android:id="@+id/go_to_notificationDemoFragment"
+            app:destination="@id/notificationDemoFragment" />
     </fragment>
     <fragment
         android:id="@+id/javascriptFragment"
@@ -41,4 +44,9 @@
             app:argType="string"
             app:nullable="true" />
     </fragment>
+    <fragment
+        android:id="@+id/notificationDemoFragment"
+        android:name="com.zack.rewards.sample.demoapp.notification.NotificationDemoFragment"
+        android:label="@string/notification_types_demo"
+        tools:layout="@layout/fragment_notification_demo" />
 </navigation>
