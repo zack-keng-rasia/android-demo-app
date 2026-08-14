@@ -1,6 +1,9 @@
 package com.zack.rewards.sample.demoapp.util
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
@@ -27,4 +30,10 @@ fun Context.toastMessage(message: String) {
 
 fun Context.hideKeyboard(view: View) {
     (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(view.windowToken, 0)
+}
+
+fun Uri.toBitmap(context: Context): Bitmap {
+    context.contentResolver.openInputStream(this).use { inputStream ->
+        return Bitmap.createBitmap(BitmapFactory.decodeStream(inputStream))
+    }
 }

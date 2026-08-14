@@ -12,6 +12,8 @@ import com.zack.rewards.sample.demoapp.databinding.FragmentNotificationDemoBindi
 import com.zack.rewards.sample.demoapp.databinding.LayoutMoreContentBinding
 import com.zack.rewards.sample.demoapp.nav.InfoFragment
 import com.zack.rewards.sample.demoapp.nav.MainActivity
+import com.zack.rewards.sample.demoapp.util.ImagePicker
+import com.zack.rewards.sample.demoapp.util.toBitmap
 
 /**
  *
@@ -24,6 +26,10 @@ class NotificationDemoFragment : InfoFragment() {
 
     private val notificationManager: NotificationManager by lazy {
         (requireActivity() as MainActivity).getNotificationManager()
+    }
+
+    private val imagePicker: ImagePicker by lazy {
+        (requireActivity() as MainActivity).getImagePicker()
     }
 
     private var notificationPriority = NotificationCompat.PRIORITY_DEFAULT
@@ -68,6 +74,9 @@ class NotificationDemoFragment : InfoFragment() {
         }
         binding.buttonIntent.setOnClickListener {
             createIntentNotification()
+        }
+        binding.buttonImage.setOnClickListener {
+            createImageNotification()
         }
         binding.priorityRadioGroup.setOnCheckedChangeListener { _, checkedId ->
             when (checkedId) {
@@ -138,6 +147,21 @@ class NotificationDemoFragment : InfoFragment() {
         }
     }
 
+    private fun createImageNotification() {
+        handleNotificationCreation { title, content ->
+            imagePicker.setImagePickerListener { imageUri ->
+                val bitmap = imageUri.toBitmap(requireContext())
+                notificationManager.createImageNotification(
+                    title,
+                    content,
+                    bitmap,
+                    notificationPriority
+                )
+            }
+            imagePicker.launchImagePicker()
+        }
+    }
+
     private fun getTitleContent(): Pair<String, String> {
         val title = getText(binding.titleField)
         val content = getText(binding.contentField)
@@ -168,7 +192,7 @@ class NotificationDemoFragment : InfoFragment() {
 
     private fun setButtonStatus(enable: Boolean) {
         binding.buttonBasic.isEnabled = enable
-        binding.buttonBlank.isEnabled = enable
+        binding.buttonImage.isEnabled = enable
         binding.buttonExpanded.isEnabled = enable
         binding.buttonIntent.isEnabled = enable
     }

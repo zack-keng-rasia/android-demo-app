@@ -8,6 +8,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
@@ -131,6 +132,20 @@ class NotificationManager(activity: ComponentActivity) {
                 .setAutoCancel(true) // Dismiss the notification when tapped
 
             notifyNotification(context, 1003, builder)
+        }
+    }
+
+    fun createImageNotification(title: String, content: String, bitmap: Bitmap, priority: Int) {
+        activityWeakRef.get()?.let { context ->
+            val builder = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_launcher_foreground) // Replace with your notification icon
+                .setContentTitle("$title-image")
+                .setContentText(content)
+                .setLargeIcon(bitmap) // Set the large icon for the notification
+                .setPriority(priority)
+                .setStyle(NotificationCompat.BigPictureStyle().bigPicture(bitmap).bigLargeIcon(null as Bitmap?))
+
+            notifyNotification(context, 1004, builder)
         }
     }
 

@@ -15,11 +15,13 @@ import androidx.navigation.ui.setupActionBarWithNavController
 import com.zack.rewards.sample.demoapp.R
 import com.zack.rewards.sample.demoapp.notification.NotificationManager
 import com.zack.rewards.sample.demoapp.shortcut.ShortcutFragment.Companion.ACTION_OPEN_WEB
+import com.zack.rewards.sample.demoapp.util.ImagePicker
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var appBarConfiguration: AppBarConfiguration
     private val mNotificationManager: NotificationManager = NotificationManager(this)
+    private val imagePicker: ImagePicker = ImagePicker(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,4 +63,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun getNotificationManager(): NotificationManager = mNotificationManager
+
+    fun getImagePicker(): ImagePicker = imagePicker
 }

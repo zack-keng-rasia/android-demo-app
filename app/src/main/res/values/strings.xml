@@ -32,4 +32,5 @@
     <string name="priority_max">Max</string>
     <string name="priority_low">Low</string>
     <string name="priority_min">Min</string>
+    <string name="notification_button_image">Image</string>
 </resources>
