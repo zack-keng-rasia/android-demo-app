@@ -56,7 +56,7 @@ class JavascriptFragment : InfoFragment(), CompoundButton.OnCheckedChangeListene
         }
     }
 
-    override fun onCheckedChanged(buttonView: CompoundButton?, isChecked: Boolean) {
+    override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
         binding.status.text = "Switch changed to $isChecked"
     }
 }
